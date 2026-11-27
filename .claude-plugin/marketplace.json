@@ -1,0 +1,5 @@
+{
+  "name": "koi-pond-theme",
+  "owner": { "name": "koi-pond-theme" },
+  "plugins": [{ "name": "koi-pond", "source": "./" }]
+}
