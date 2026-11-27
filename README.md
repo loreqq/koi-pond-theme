@@ -1,6 +1,6 @@
 # Koi Pond theme for Claude
 
-A bright, pixel-mosaic look for the Claude desktop and mobile apps. Pale jade water is drawn as soft tiles, with lily pads and two koi (an orange-and-white kohaku and a black, white and red showa). The koi swim slow loops all around the pond, turning to face the way they go, and leave rippling wakes behind their tails. Accents are koi orange.
+A bright, pixel-mosaic look for the Claude desktop and mobile apps. Pale jade water is drawn as soft tiles, with lily pads and two koi (an orange-and-white kohaku and a black, white and red showa). The two koi follow each other round the whole pond, half a lap apart, turning to face the way they go, and leave rippling wakes behind their tails. Accents are koi orange.
 
 ## What it changes
 
@@ -13,7 +13,7 @@ A bright, pixel-mosaic look for the Claude desktop and mobile apps. Pale jade wa
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install koi-pond --marketplace <your-github-username>/koi-pond-theme
+/plugin install koi-pond --marketplace loreqq/koi-pond-theme
 ```
 
 Answer `y` to add the marketplace, then choose **user** scope so the theme applies to every project.
@@ -21,7 +21,7 @@ Answer `y` to add the marketplace, then choose **user** scope so the theme appli
 From a shell:
 
 ```bash
-claude plugin install koi-pond --marketplace <your-github-username>/koi-pond-theme
+claude plugin install koi-pond --marketplace loreqq/koi-pond-theme
 ```
 
 ## Files

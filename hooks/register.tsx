@@ -63,6 +63,6 @@ export const register: Register = on => {
     }
     const { Svg } = $.ui.resolve(e)
 
-    return <Svg source={SCENE} alt="Pixel-mosaic koi swimming through a pond, leaving rippling wakes among lily pads" />
+    return <Svg source={SCENE} alt="Pixel-mosaic koi swimming through a pond, leaving rippling wakes among lily pads" isInteractive />
   })
 }

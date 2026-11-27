@@ -120,6 +120,9 @@ function tiles(): string {
   return out
 }
 
+const ROUTE = 'M1400 200C1700 500 1300 900 900 850C500 800 200 950 150 650C100 350 400 100 800 150C1100 190 1150 0 1400 200Z'
+const LAP = 44
+
 export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
 <style>
 .deep { stop-color: #bcdbd7 }
@@ -149,6 +152,7 @@ export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 
 <rect width="1600" height="1000" fill="url(#water)"/>
 <rect width="1600" height="1000" fill="url(#mosaic)" class="grid"/>
 ${pad(60, 420, 4, false)}${pad(1250, 130, 4, true)}${pad(1470, 880, 3, false)}${pad(1580, 990, 4, false)}
-${koi(KOHAKU, 'M1400 200C1700 500 1300 900 900 850C500 800 200 950 150 650C100 350 400 100 800 150C1100 190 1150 0 1400 200Z', 38, -6)}
-${koi(SHOWA, 'M200 800C0 500 300 150 700 250C1100 350 1500 100 1450 450C1400 800 1000 950 650 700C400 520 380 1000 200 800Z', 50, -30)}
+// Both koi share one loop round the whole pond, half a lap apart, so they follow each other and never overlap.
+${koi(KOHAKU, ROUTE, LAP, 0)}
+${koi(SHOWA, ROUTE, LAP, -LAP / 2)}
 </svg>`
