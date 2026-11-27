@@ -38,7 +38,7 @@ const { theme, problems } = makeColors({
 const LOOK: ThemeSetArgs = {
   colors: theme,
   backdrop: { scene: 'koi-pond', glass: false },
-  overrideColorScheme: 'light',
+  overrideColorScheme: 'dark',
 }
 
 export const register: Register = on => {

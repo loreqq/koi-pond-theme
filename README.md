@@ -1,10 +1,10 @@
 # Koi Pond theme for Claude
 
-A bright, pixel-mosaic look for the Claude desktop and mobile apps. Pale jade water is drawn as soft tiles, with lily pads and two koi (an orange-and-white kohaku and a black, white and red showa). The two koi follow each other round the whole pond, half a lap apart, turning to face the way they go, and leave rippling wakes behind their tails. Accents are koi orange.
+A dark, pixel-mosaic look for the Claude desktop and mobile apps. Deep pond water is drawn as soft tiles, with lily pads and two koi (an orange-and-white kohaku and a black, white and red showa). The two koi follow each other round the whole pond, half a lap apart, turning to face the way they go, and leave rippling wakes behind their tails. Accents are koi orange.
 
 ## What it changes
 
-- **Colours:** a jade-tinted light palette with koi-orange accents. The theme always shows in light mode.
+- **Colours:** a deep jade dark palette with koi-orange accents. The theme always shows in dark mode.
 - **Background:** an animated pixel pond. If you turn on reduced motion, the koi rest in place and the ripples are hidden.
 - The terminal and code editors don't draw themes, so they keep their usual look.
 
