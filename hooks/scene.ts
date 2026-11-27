@@ -47,22 +47,25 @@ const KOI_COLORS: Record<string, string> = {
   w: '#f4f6f1', o: '#ea7a3c', r: '#d4512b', k: '#2a3034', f: '#ffffff',
 }
 
-// Horizontal runs of one colour become one rect each.
-function cells(rows: string[], color: (ch: string) => string | undefined, x0 = 0, y0 = 0, extra = ''): string {
-  let out = ''
+// All cells of one colour become a single path: far fewer shapes to repaint each frame, and no seams when a koi turns.
+function cells(rows: string[], color: (ch: string) => string | undefined, x0 = 0, y0 = 0): string {
+  const d = new Map<string, string>()
   rows.forEach((row, y) => {
     let x = 0
     while (x < row.length) {
       const ch = row.charAt(x)
       let end = x
       while (row[end + 1] === ch) end++
-      const fill = color(ch)
-      if (fill !== undefined) {
-        const op = ch === 'f' ? ' fill-opacity="0.55"' : ''
-        out += `<rect x="${x0 + x * CELL}" y="${y0 + y * CELL}" width="${(end - x + 1) * CELL}" height="${CELL}" fill="${fill}"${op}${extra}/>`
+      if (color(ch) !== undefined) {
+        d.set(ch, (d.get(ch) ?? '') + `M${x0 + x * CELL} ${y0 + y * CELL}h${(end - x + 1) * CELL}v${CELL}h${-(end - x + 1) * CELL}z`)
       }
       x = end + 1
     }
+  })
+  let out = ''
+  d.forEach((path, ch) => {
+    const op = ch === 'f' ? ' fill-opacity="0.55"' : ''
+    out += `<path d="${path}" fill="${color(ch)}"${op}/>`
   })
   return out
 }
@@ -81,7 +84,7 @@ function koi(body: string[], route: string, dur: number, delay: number): string 
   // The sprite faces up; rotate(90) turns it to face along the route, which offset-rotate follows.
   return `<g class="swimmer" style="offset-path:path('${route}');animation-duration:${dur}s;animation-delay:${delay}s">
 <g transform="scale(0.8) rotate(90) translate(${-w / 2} ${-h / 2})">
-${ring(tailY + 70, 80, 0)}${ring(tailY + 70, 80, -1.6)}${ring(tailY + 70, 80, -3.2)}${ring(10, 45, -0.8)}${ring(10, 45, -3.2)}
+${ring(tailY + 70, 80, 0)}${ring(tailY + 70, 80, -2.4)}${ring(10, 45, -1.2)}
 <g class="shadow" transform="translate(14 22)">${shadow}</g>${fish}</g></g>`
 }
 
@@ -133,10 +136,10 @@ export const SCENE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 
   .ripple { stroke: #9fd3c9 }
   .pad { opacity: 0.8 }
 }
-.swimmer { offset-rotate: auto; animation: swim 40s linear infinite }
-.tail { animation: tail 3s ease-in-out infinite }
+.swimmer { shape-rendering: geometricPrecision; will-change: offset-distance; offset-rotate: auto; animation: swim 40s linear infinite }
+.tail { transform-box: fill-box; transform-origin: 50% 0%; animation: tail 1.6s ease-in-out infinite }
 @keyframes swim { from { offset-distance: 0% } to { offset-distance: 100% } }
-@keyframes tail { 0%, 100% { transform: translateX(-12px) } 50% { transform: translateX(12px) } }
+@keyframes tail { 0%, 100% { transform: rotate(-9deg) } 50% { transform: rotate(9deg) } }
 @keyframes ripple { 0% { transform: scale(0.3); opacity: 0.55 } 100% { transform: scale(1.7); opacity: 0 } }
 </style>
 <defs>
